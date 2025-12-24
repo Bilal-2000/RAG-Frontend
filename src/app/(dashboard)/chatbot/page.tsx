@@ -17,6 +17,7 @@ import { useEffect, useState } from "react";
 type UserProfile = {
   id: number;
   company: string;
+  pdfs_available: boolean;
 };
 
 export default function ChatbotPage() {
@@ -91,7 +92,7 @@ export default function ChatbotPage() {
               </div>
               <Skeleton className="h-10 w-36" />
             </div>
-          ) : chatbotUrl ? (
+          ) : user && user.pdfs_available ? (
             <>
               <div className="flex items-center space-x-2">
                 <Input type="text" value={chatbotUrl} readOnly />
@@ -111,6 +112,12 @@ export default function ChatbotPage() {
                 </Button>
               </a>
             </>
+          ) : user ? (
+            <div className="flex items-center space-x-2">
+              <p className="text-sm text-muted-foreground">
+                Upload policy documents first to generate your chatbot.
+              </p>
+            </div>
           ) : (
             <p className="text-sm text-muted-foreground">
               Could not generate chatbot link. User or company information is
