@@ -41,7 +41,7 @@ export default function DashboardLayout({
           <div className="flex items-center gap-2 group-data-[collapsible=icon]:justify-center">
             <Logo className="size-7 shrink-0 text-primary" />
             <span className="text-lg font-semibold group-data-[collapsible=icon]:hidden">
-              RagBizBot
+              MedOps
             </span>
           </div>
           <SidebarTrigger className="hidden md:flex" />
@@ -64,18 +64,16 @@ export default function DashboardLayout({
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter className="p-2 group-data-[collapsible=icon]:p-0">
-            <UserNav />
+          <UserNav />
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
         <header className="flex h-14 items-center justify-between gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6 sticky top-0 z-30">
-            <MobileNav />
-            <div className="flex-1">
-                {/* Can add breadcrumbs or page title here */}
-            </div>
-            <div className="hidden md:block">
-                {/* Desktop header content */}
-            </div>
+          <MobileNav />
+          <div className="flex-1">
+            {/* Can add breadcrumbs or page title here */}
+          </div>
+          <div className="hidden md:block">{/* Desktop header content */}</div>
         </header>
         <main className="flex-1 p-4 md:p-6 bg-muted/40">{children}</main>
       </SidebarInset>
@@ -84,32 +82,30 @@ export default function DashboardLayout({
 }
 
 function MobileNav() {
-    const { toggleSidebar, isMobile } = useSidebar();
-    const [isClient, setIsClient] = useState(false);
+  const { toggleSidebar, isMobile } = useSidebar();
+  const [isClient, setIsClient] = useState(false);
 
-    useEffect(() => {
-        setIsClient(true);
-    }, []);
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
-    if (!isClient) {
-      return (
-        <div className="md:hidden h-6 w-6" />
-      );
-    }
+  if (!isClient) {
+    return <div className="md:hidden h-6 w-6" />;
+  }
 
-    if (!isMobile) {
-        return null;
-    }
+  if (!isMobile) {
+    return null;
+  }
 
-    return (
-        <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            onClick={toggleSidebar}
-            aria-label="Toggle navigation"
-        >
-            <PanelLeft className="h-6 w-6" />
-        </Button>
-    )
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      className="md:hidden"
+      onClick={toggleSidebar}
+      aria-label="Toggle navigation"
+    >
+      <PanelLeft className="h-6 w-6" />
+    </Button>
+  );
 }
